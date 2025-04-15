@@ -1,6 +1,8 @@
 package book;
 import java.util.*;
 
+import graph.Graph;
+
 /**
  * La classe {@code BookGraph} représente un graphe spécifique 
  * dont les nœuds sont des Paragraphe.

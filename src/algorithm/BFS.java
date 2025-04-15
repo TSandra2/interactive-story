@@ -2,6 +2,8 @@ package algorithm;
 
 import java.util.*;
 
+import graph.Graph;
+
 /**
  * Classe utilitaire pour effectuer une recherche en largeur (BFS) dans un graphe.
  */
