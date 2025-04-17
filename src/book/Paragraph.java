@@ -24,6 +24,17 @@ public class Paragraph {
      */
     private Type type;
 
+     /**
+     * Construit un paragraphe avec un identifiant et un texte.
+     * Le type est initialisé à NO_TYPE.
+     *
+     * @param id    l'identifiant unique du paragraphe.
+     * @param text  le contenu textuel du paragraphe.
+     */
+    public Paragraph(int id, String text) {
+        this(id, text, Type.NO_TYPE);
+    }
+
     /**
      * Construit un paragraphe avec un identifiant, un texte et un type spécifié.
      *
@@ -37,16 +48,7 @@ public class Paragraph {
         this.type = type;
     }
 
-    /**
-     * Construit un paragraphe avec un identifiant et un texte.
-     * Le type est initialisé à NO_TYPE.
-     *
-     * @param id    l'identifiant unique du paragraphe.
-     * @param text  le contenu textuel du paragraphe.
-     */
-    public Paragraph(int id, String text) {
-        this(id, text, Type.NO_TYPE);
-    }
+
 
     /**
      * Modifie le type du paragraphe.
@@ -106,18 +108,20 @@ public class Paragraph {
             return false;
         }
         Paragraph other = (Paragraph) obj;
-        return this.text.equals(other.getText()) && type == other.type;
+        return this.id == other.id && this.text.equals(other.getText()) && this.type == other.type;
+            
+
     }
 
     /**
      * Retourne le code de hachage du paragraphe.
-     * Le code de hachage est basé sur l'identifiant, le texte et le type.
+     * Le code de hachage est basé sur le texte et le type.
      *
      * @return le code de hachage du paragraphe.
      */
     @Override
     public int hashCode() {
-        return Objects.hash(id, text, type);
+        return Objects.hash(id , text, type);
     }
 
     /**
