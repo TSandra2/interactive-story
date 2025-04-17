@@ -97,7 +97,7 @@ public class Paragraph {
 
     /**
      * Vérifie l'égalité entre ce paragraphe et un autre objet.
-     * Deux paragraphes sont considérés égaux s'ils partagent le même type et le même texte.
+     * Deux paragraphes sont considérés égaux s'ils partagent le même id , texte et le meme type .
      *
      * @param obj l'objet à comparer.
      * @return true si les paragraphes sont égaux, sinon false.
@@ -109,7 +109,7 @@ public class Paragraph {
         }
         Paragraph other = (Paragraph) obj;
         return this.id == other.id && this.text.equals(other.getText()) && this.type == other.type;
-            
+
 
     }
 
