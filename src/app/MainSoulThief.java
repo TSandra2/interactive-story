@@ -14,12 +14,12 @@ public class MainSoulThief {
         FileResult fileResult = new FileResult() {
             @Override
             public void onSuccess(Stream<String> lines) {
-                TextBookIt tb = new TextBookIt(lines);
+                TextBook book = new TextBook(lines);
 
-                System.out.println("======"+tb.getTitle()+"======");
-                System.out.println(tb.getParagraph(0));
+                System.out.println("======"+book.getTitle()+"======");
+                System.out.println(book.getParagraph(0));
 
-                browseBook(scanner, tb);
+                browseBook(scanner, book);
             }
 
             @Override
@@ -40,7 +40,7 @@ public class MainSoulThief {
      * 
      * @param scanner Scanner utilisé pour lire les entrées de l'utilisateur.
      */
-    public static void browseBook(Scanner scanner, TextBookIt book) {
+    public static void browseBook(Scanner scanner, TextBook book) {
         Paragraph currentParagraph = book.getGraph().getRootNode();
         
         while(!book.isEndingParagraph(currentParagraph)) {
@@ -82,7 +82,7 @@ public class MainSoulThief {
      * @param choices Ensemble des paragraphes disponibles comme choix.
      * @return Le paragraphe choisi ou null si l'utilisateur quitte la navigation.
      */
-    private static Paragraph getParagraphValid(Scanner scanner, Set<Paragraph> choices, TextBookIt book) {
+    private static Paragraph getParagraphValid(Scanner scanner, Set<Paragraph> choices, TextBook book) {
         int idChoice = -2;
         Paragraph nextParagraph = null;
 
