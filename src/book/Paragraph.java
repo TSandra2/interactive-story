@@ -17,7 +17,7 @@ public class Paragraph {
     /**
      * L'identifiant unique du paragraphe.
      */
-    private final int id;
+    private  int id;
 
     /**
      * Le type associé au paragraphe.
@@ -50,25 +50,25 @@ public class Paragraph {
 
 
 
-    /**
-     * Modifie le type du paragraphe.
+     /**
+     * Définit l'identifiant du paragraphe.
      *
-     * @param type  le type à affecter.
+     * @param id l'identifiant unique à attribuer.
      */
-    public void setType(Type type) {
-        this.type = type;
+    public void setId(int id) {
+        this.id = id;
     }
 
     /**
-     * Retourne le type du paragraphe.
+     * Retourne l'identifiant unique du paragraphe.
      *
-     * @return le type du paragraphe.
+     * @return l'identifiant du paragraphe.
      */
-    public Type getType() {
-        return this.type;
+    public int getId() {
+        return id;
     }
 
-    /**
+     /**
      * Modifie le texte du paragraphe.
      *
      * @param text  le nouveau texte à assigner.
@@ -86,15 +86,26 @@ public class Paragraph {
         return text;
     }
 
+
+
     /**
-     * Retourne l'identifiant unique du paragraphe.
+     * Modifie le type du paragraphe.
      *
-     * @return l'identifiant du paragraphe.
+     * @param type  le type à affecter.
      */
-    public int getId() {
-        return id;
+    public void setType(Type type) {
+        this.type = type;
     }
 
+    /**
+     * Retourne le type du paragraphe.
+     *
+     * @return le type du paragraphe.
+     */
+    public Type getType() {
+        return this.type;
+    }
+ 
     /**
      * Vérifie l'égalité entre ce paragraphe et un autre objet.
      * Deux paragraphes sont considérés égaux s'ils partagent le même id , texte et le meme type .

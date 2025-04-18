@@ -51,7 +51,7 @@ public abstract class AbstractBook {
      * @param id l'identifiant du paragraphe recherché.
      * @return le paragraphe correspondant, ou {@code null} s'il n'existe pas.
      */
-    public Paragraph getParagraph(int id) {
+    public Paragraph getParagraphById(int id) {
         return graph.getParagraph(id);
     }
 
