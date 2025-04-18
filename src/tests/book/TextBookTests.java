@@ -1,14 +1,14 @@
 package tests.book;
 
-import book.*;
+import book.Paragraph;
+import book.TextBook;
 import utils.FileResult;
 import utils.FileUtils;
 
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
-import app.TextBook;
 
 public class TextBookTests {
     public static void main(String[] args) {
@@ -20,14 +20,14 @@ public class TextBookTests {
         String paragraph_10 = "Vous avez survécu à toutes les épreuves.\n" +
                 "Le royaume est sauvé… pour l’instant.";
 
-        FileUtils.open("resources/le_voleur_d_ames.txt", new FileResult() {
+        FileUtils.open("tests/texts/test.txt", new FileResult() {
             @Override
             public void onSuccess(Stream<String> lines) {
                 TextBook book = new TextBook(lines);
 
                 // Test 1 : Titre
                 assert book.getTitle() != null : "Le titre ne doit pas être nul";
-                assert book.getTitle().equals("Le Voleur d'Âmes") : "Le titre du livre est incorrect";
+                assert book.getTitle().equals("L'Ombre des Royaumes") : "Le titre du livre est incorrect";
                 System.out.println("Test 1 : Le titre ✅");
 
                 // Test 2 : Nombre de paragraphes
@@ -36,16 +36,16 @@ public class TextBookTests {
                 System.out.println("Test 2 : Nombre de paragraphes ✅");
 
                 // Test 3 : Récupération d’un paragraphe
-                Paragraph p0 = book.getParagraph(0);
+                Paragraph p0 = book.getParagraphById(0);
                 assert p0 != null : "Le paragraphe 0 doit exister";
                 assert p0.getText().trim().equals(paragraph_0) : "Le paragraphe 0 ne correspond pas au bon paragraphe";
-                System.out.println("Test 3 : getParagraph ✅");
+                System.out.println("Test 3 : getParagraphById ✅");
 
                 // Test 4 : Récupération d’un paragraphe
-                Paragraph p10 = book.getParagraph(10);
+                Paragraph p10 = book.getParagraphById(10);
                 assert p10 != null : "Le paragraphe 10 doit exister";
                 assert p10.getText().trim().equals(paragraph_10) : "Le paragraphe 10 ne correspond pas au bon paragraphe";
-                System.out.println("Test 4 : getParagraph ✅");
+                System.out.println("Test 4 : getParagraphById ✅");
 
                 // Test 5 : hasParagraph
                 assert book.hasParagraph(p10) : "hasParagraph devrait retourner true";
@@ -54,7 +54,7 @@ public class TextBookTests {
                 // Test 6 : getChoicesOf
                 Set<Paragraph> choices = book.getChoicesOf(p0);
                 List<Integer> expectedIds = List.of(1); // ou plus selon les liens
-                List<Integer> actualIds = choices.stream().map(Paragraph::getId).toList();
+                List<Integer> actualIds = choices.stream().map(Paragraph::getId).collect(Collectors.toList());
 
                 assert actualIds.size() == expectedIds.size() : "Le nombre de choix est incorrect";
 
@@ -64,7 +64,7 @@ public class TextBookTests {
                 System.out.println("Test 6 : getChoicesOf ✅");
 
                 // Test 7 : isEndingParagraph (vérifie qu’un paragraphe est une fin)
-                Paragraph p2 = book.getParagraph(2);
+                Paragraph p2 = book.getParagraphById(2);
                 assert book.isEndingParagraph(p2) : "Ce paragraphe devrait être une fin";
                 System.out.println("Test 7 : isEndingParagraph ✅");
 
@@ -76,7 +76,7 @@ public class TextBookTests {
                 assert book.getGraph().getGraphSize() == book.getParagraphCount() : "Le graphe doit contenir tous les paragraphes";
                 System.out.println("Test 9 : Structure du graphe ✅");
 
-                System.out.println("\nTous les tests sont passés avec succès !");
+                System.out.println("✅ Tous les tests ont réussi !");
             }
 
             @Override
