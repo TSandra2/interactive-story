@@ -160,18 +160,30 @@ public class Paragraph {
      * @return la couleur correspondant au type du paragraphe.
      */
     public Color getColor() {
-        return switch (type) {
-            case Type.NARRATIF -> Color.decode("#202f3d");
-            case Type.CHOIX -> Color.decode("#8e44ad");
-            case Type.COMBAT -> Color.decode("#610c0c");
-            case Type.ENIGME -> Color.decode("#07162c");
-            case Type.VICTOIRE -> Color.decode("#27ae60");
-            case Type.MAGIE -> Color.decode("#b01c84");
-            case Type.AVENTURE -> Color.decode("#e67e22");
-            case Type.SURVIE -> Color.decode("#556b2f");
-            case Type.HORREUR -> Color.decode("#2c0d0d");
-            case Type.MORT -> Color.decode("#f20a0a");
-            default -> Color.WHITE;
-        };
+         switch (type) {
+            case NARRATIF :
+                return Color.decode("#202f3d");
+            case CHOIX :
+                return Color.decode("#8e44ad");
+            case COMBAT :
+                return Color.decode("#610c0c");
+            case ENIGME :
+                return Color.decode("#07162c");
+            case VICTOIRE :
+                return Color.decode("#27ae60");
+            case MAGIE :
+                return Color.decode("#b01c84");
+            case AVENTURE :
+                return Color.decode("#e67e22");
+            case SURVIE :
+                return Color.decode("#556b2f");
+            case HORREUR :
+                return Color.decode("#2c0d0d");
+            case MORT :
+                return Color.decode("#f20a0a");
+            default :
+                return Color.WHITE;
+        }
     }
+    
 }
