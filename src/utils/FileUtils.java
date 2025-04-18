@@ -3,6 +3,12 @@ package utils;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.stream.Stream;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.stream.Stream;
 
 /**
  * Classe utilitaire pour lire des fichiers texte.
@@ -27,14 +33,27 @@ public class FileUtils {
      * @param path Le chemin du fichier à lire.
      * @param fileResult Le gestionnaire à utiliser pour traiter le flux de lignes ou les erreurs.
      */
-    public static void open(String path, FileResult fileResult){
-        try(BufferedReader reader = new BufferedReader(new java.io.FileReader(path))) {
-            try(Stream<String> lines = reader.lines()){
-                fileResult.onSuccess(lines);
+    public static void open(String path, FileResult fileResult) {
+        try (InputStream inputStream = FileUtils.class.getClassLoader().getResourceAsStream(path)) {
+            if (inputStream == null) {
+                // If the resource is not found, fallback to reading from the file system
+                try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
+                    // Collect the lines into a Stream and pass it to onSuccess
+                    Stream<String> lines = reader.lines();
+                    fileResult.onSuccess(lines); // Pass the Stream to onSuccess
+                }
+            } else {
+                // If the resource is found, read it from the JAR
+                try (BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
+                    // Collect the lines into a Stream and pass it to onSuccess
+                    Stream<String> lines = reader.lines();
+                    fileResult.onSuccess(lines); // Pass the Stream to onSuccess
+                }
             }
         } catch (IOException e) {
-            fileResult.onFail(e);
+            fileResult.onFail(e); // If there is an exception, call onFail
         }
     }
+
 
 }

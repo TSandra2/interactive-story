@@ -19,17 +19,7 @@
         </javac>
     </target>
 
-
-    <!-- Copy resources (e.g., .txt files) -->
-    <target name="copy-resources">
-        <copy todir="${build.dir}/resources">
-            <fileset dir="${resources.dir}" includes="**/*.*"/>
-        </copy>
-        <copy todir="${build.dir}/tests/texts">
-            <fileset dir="${src.dir}/tests/texts" includes="**/*.*"/>
-        </copy>
-
-    </target>
+    <target name="run" depends="run-book"/>
 
     <!-- Run the GraphViewer application -->
     <target name="run-graphviewer" depends="compile, copy-resources">
@@ -55,6 +45,60 @@
             </classpath>
         </java>
     </target>
+
+
+    <!-- Copy resources (e.g., .txt files) -->
+    <target name="copy-resources">
+        <copy todir="${build.dir}/resources">
+            <fileset dir="${resources.dir}" includes="**/*.*"/>
+        </copy>
+        <copy todir="${build.dir}/tests/texts">
+            <fileset dir="${src.dir}/tests/texts" includes="**/*.*"/>
+        </copy>
+
+    </target>
+
+    <target name="help">
+        <echo>Commandes disponibles :</echo>
+        <echo>  ant compile                       → Compiler les sources</echo>
+        <echo>  ant run                           → Lancer le livre</echo>
+        <echo>  ant run-book                      → Lancer le livre</echo>
+        <echo>  ant run-graphviewer               → Afficher le graphe</echo>
+        <echo>  ant run-infobook                  → Lancer InfoBook pour afficher les informations sur le livre</echo>
+        <echo>  ant run-tests                     → Lancer tous les tests</echo>
+        <echo>  ant clean                         → Nettoyer le dossier de compilation</echo>
+        <echo>  ant run-bfs-tests                 → Lancer uniquement les tests BFS</echo>
+        <echo>  ant run-dfs-tests                 → Lancer uniquement les tests DFS</echo>
+        <echo>  ant run-graph-tests               → Lancer uniquement les tests Graph</echo>
+        <echo>  ant run-position-tests            → Lancer uniquement les tests Position</echo>
+        <echo>  ant run-bookgraph-tests           → Lancer uniquement les tests BookGraph</echo>
+        <echo>  ant run-paragraphanalyzer-tests   → Lancer uniquement les tests ParagraphAnalyzer</echo>
+        <echo>  ant run-paragraph-tests           → Lancer uniquement les tests Paragraph</echo>
+        <echo>  ant run-textbook-tests            → Lancer uniquement les tests TextBook</echo>
+        <echo>  ant run-graphanalyzer-tests       → Lancer uniquement les tests GraphAnalyzer</echo>
+    </target>
+
+    <target name="clean-build" depends="clean, compile, copy-resources"/>
+
+
+    <target name="jar" depends="compile, copy-resources">
+        <mkdir dir="dist"/>
+        <jar destfile="dist/app.jar">
+            <fileset dir="${build.dir}">
+                <include name="**/*.class"/>
+            </fileset>
+
+            <fileset dir="${build.dir}">
+                <include name="**/*.txt"/>
+            </fileset>
+
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+
+    </target>
+
 
 
     <target name="run-tests" depends="compile, copy-resources">

@@ -25,6 +25,11 @@ public class Paragraph implements GraphNode{
      */
     private Type type;
 
+    /**
+    * La couleur de noude
+    */
+    Color color;
+
      /**
      * Construit un paragraphe avec un identifiant et un texte.
      * Le type est initialisé à NO_TYPE.
@@ -157,36 +162,26 @@ public class Paragraph implements GraphNode{
     }
 
     /**
+     * Permet de personnaliser la couleur associée au paragraphe.
+     * Cette couleur est utilisée à la place de celle définie par le type.
+     *
+     * @param customColor La couleur personnalisée à définir.
+     */
+    public void setCustomColor(Color customColor) {
+        this.color = customColor;
+    }
+
+    /**
      * Retourne la couleur associée au paragraphe en fonction de son type.
      *
      * @return la couleur correspondant au type du paragraphe.
      */
      @Override
     public Color getColor() {
-         switch (type) {
-            case NARRATIF :
-                return Color.decode("#202f3d");
-            case CHOIX :
-                return Color.decode("#8e44ad");
-            case COMBAT :
-                return Color.decode("#610c0c");
-            case ENIGME :
-                return Color.decode("#07162c");
-            case VICTOIRE :
-                return Color.decode("#27ae60");
-            case MAGIE :
-                return Color.decode("#b01c84");
-            case AVENTURE :
-                return Color.decode("#e67e22");
-            case SURVIE :
-                return Color.decode("#556b2f");
-            case HORREUR :
-                return Color.decode("#2c0d0d");
-            case MORT :
-                return Color.decode("#f20a0a");
-            default :
-                return Color.WHITE;
-        }
+         if(this.color != null){
+            return color;
+         }
+         return ColorProvider.getColorForType(type);
     }
     
 }
