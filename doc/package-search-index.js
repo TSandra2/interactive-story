@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"algorithm"},{"l":"All Packages","u":"allpackages-index.html"},{"l":"app"},{"l":"book"},{"l":"graph"},{"l":"tests.algorithm"},{"l":"tests.book"},{"l":"tests.graph"},{"l":"utils"}];updateSearchResults();

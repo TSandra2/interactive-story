@@ -1,4 +1,4 @@
-<project name="SoulThief" default="run-graphviewer" basedir=".">
+<project name="Livre Dont Vous Etes Ee Hero" default="compile" basedir=".">
 
     <!-- Set global properties -->
     <property name="src.dir" value="src"/>
@@ -19,11 +19,16 @@
         </javac>
     </target>
 
+
     <!-- Copy resources (e.g., .txt files) -->
     <target name="copy-resources">
         <copy todir="${build.dir}/resources">
             <fileset dir="${resources.dir}" includes="**/*.*"/>
         </copy>
+        <copy todir="${build.dir}/tests/texts">
+            <fileset dir="${src.dir}/tests/texts" includes="**/*.*"/>
+        </copy>
+
     </target>
 
     <!-- Run the GraphViewer application -->
@@ -48,6 +53,162 @@
             <classpath>
                 <pathelement path="${build.dir}"/>
             </classpath>
+        </java>
+    </target>
+
+
+    <target name="run-tests" depends="compile, copy-resources">
+        <!-- Algorithm Tests -->
+        <echo>Exécution des tests de BFSTests</echo>
+        <java classname="tests.algorithm.BFSTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath>
+                <pathelement path="${build.dir}"/>
+            </classpath>
+        </java>
+
+        <echo>Exécution des tests de DFSTests</echo>
+        <java classname="tests.algorithm.DFSTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath>
+                <pathelement path="${build.dir}"/>
+            </classpath>
+        </java>
+
+        <echo>Exécution des tests de PositionTests</echo>
+        <java classname="tests.algorithm.PositionTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath>
+                <pathelement path="${build.dir}"/>
+            </classpath>
+        </java>
+
+        <!-- Book Tests -->
+        <echo>Exécution des tests de BookGraphTests</echo>
+        <java classname="tests.book.BookGraphTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath>
+                <pathelement path="${build.dir}"/>
+            </classpath>
+        </java>
+
+        <echo>Exécution des tests de ParagraphAnalyzerTests</echo>
+        <java classname="tests.book.ParagraphAnalyzerTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath>
+                <pathelement path="${build.dir}"/>
+            </classpath>
+        </java>
+
+        <echo>Exécution des tests de ParagraphTests</echo>
+        <java classname="tests.book.ParagraphTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath>
+                <pathelement path="${build.dir}"/>
+            </classpath>
+        </java>
+
+        <echo>Exécution des tests de TextBookTests</echo>
+        <java classname="tests.book.TextBookTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath>
+                <pathelement path="${build.dir}"/>
+            </classpath>
+        </java>
+
+        <!-- Graph Tests -->
+        <echo>Exécution des tests de GraphAnalyzerTests</echo>
+        <java classname="tests.graph.GraphAnalyzerTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath>
+                <pathelement path="${build.dir}"/>
+            </classpath>
+        </java>
+
+        <echo>Exécution des tests de GraphTests</echo>
+        <java classname="tests.graph.GraphTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath>
+                <pathelement path="${build.dir}"/>
+            </classpath>
+        </java>
+    </target>
+
+
+    <!-- Tests individuels -->
+
+    <!-- ALGORITHME -->
+    <target name="run-bfs-tests" depends="compile, copy-resources">
+        <echo>Exécution des tests de BFS</echo>
+        <java classname="tests.algorithm.BFSTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath><pathelement path="${build.dir}"/></classpath>
+        </java>
+    </target>
+
+    <target name="run-dfs-tests" depends="compile, copy-resources">
+        <echo>Exécution des tests de DFS</echo>
+        <java classname="tests.algorithm.DFSTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath><pathelement path="${build.dir}"/></classpath>
+        </java>
+    </target>
+
+    <target name="run-position-tests" depends="compile, copy-resources">
+        <echo>Exécution des tests de Position</echo>
+        <java classname="tests.algorithm.PositionTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath><pathelement path="${build.dir}"/></classpath>
+        </java>
+    </target>
+
+    <!-- LIVRE -->
+    <target name="run-bookgraph-tests" depends="compile, copy-resources">
+        <echo>Exécution des tests de BookGraph</echo>
+        <java classname="tests.book.BookGraphTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath><pathelement path="${build.dir}"/></classpath>
+        </java>
+    </target>
+
+    <target name="run-paragraphanalyzer-tests" depends="compile, copy-resources">
+        <echo>Exécution des tests de ParagraphAnalyzer</echo>
+        <java classname="tests.book.ParagraphAnalyzerTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath><pathelement path="${build.dir}"/></classpath>
+        </java>
+    </target>
+
+    <target name="run-paragraph-tests" depends="compile, copy-resources">
+        <echo>Exécution des tests de Paragraph</echo>
+        <java classname="tests.book.ParagraphTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath><pathelement path="${build.dir}"/></classpath>
+        </java>
+    </target>
+
+    <target name="run-textbook-tests" depends="compile, copy-resources">
+        <echo>Exécution des tests de TextBook</echo>
+        <java classname="tests.book.TextBookTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath><pathelement path="${build.dir}"/></classpath>
+        </java>
+    </target>
+
+    <!-- GRAPHE -->
+    <target name="run-graphanalyzer-tests" depends="compile, copy-resources">
+        <echo>Exécution des tests de GraphAnalyzer</echo>
+        <java classname="tests.graph.GraphAnalyzerTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath><pathelement path="${build.dir}"/></classpath>
+        </java>
+    </target>
+
+    <target name="run-graph-tests" depends="compile, copy-resources">
+        <echo>Exécution des tests de Graph</echo>
+        <java classname="tests.graph.GraphTests" fork="true" dir="${build.dir}">
+            <jvmarg value="-ea"/>
+            <classpath><pathelement path="${build.dir}"/></classpath>
         </java>
     </target>
 
