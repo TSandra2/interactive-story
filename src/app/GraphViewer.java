@@ -15,7 +15,7 @@ import java.util.stream.Stream;
 
 public class GraphViewer {
 
-    public static final String BOOK_PATH = "./src/books/le_voleur_d_ames.txt";
+    public static final String BOOK_PATH = "resources/le_voleur_d_ames.txt";
     public static int width = 1700;
     public static int height = 1000;
     public static int nodeSize = 60;
@@ -34,8 +34,8 @@ public class GraphViewer {
                 graphColors.setNodeColor(Color.decode("#3264a8"));
                 graphColors.setFocusedNodeColor(Color.decode("#5484c7"));
                 graphColors.setFocusedChildColor(Color.decode("#7598c9"));
-                graphColors.setTextColor(Color.WHITE);
-                graphColors.setNodeStrokeColor(Color.WHITE);
+                graphColors.setNodeStrokeColor(Color.BLACK);
+
 
                 Graph<Paragraph> graph = book.getGraph();
 

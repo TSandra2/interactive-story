@@ -2,12 +2,13 @@ package book;
 
 import java.awt.Color;
 import java.util.*;
+import graph.GraphNode;
 
 /**
  * Représente un paragraphe d'un livre, identifié par un identifiant unique,
  * un texte et un type.
  */
-public class Paragraph {
+public class Paragraph implements GraphNode{
 
     /**
      * Le contenu textuel du paragraphe.
@@ -150,6 +151,7 @@ public class Paragraph {
      *
      * @return l'identifiant du paragraphe sous forme de chaîne de caractères.
      */
+     @Override
     public String toNodeString() {
         return String.valueOf(this.id);
     }
@@ -159,6 +161,7 @@ public class Paragraph {
      *
      * @return la couleur correspondant au type du paragraphe.
      */
+     @Override
     public Color getColor() {
          switch (type) {
             case NARRATIF :

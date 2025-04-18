@@ -17,7 +17,7 @@ public class MainSoulThief {
                 TextBook book = new TextBook(lines);
 
                 System.out.println("======"+book.getTitle()+"======");
-                System.out.println(book.getParagraph(0));
+                System.out.println(book.getParagraphById(0));
 
                 browseBook(scanner, book);
             }
@@ -97,7 +97,7 @@ public class MainSoulThief {
                     return null;
                 }
 
-                nextParagraph = book.getParagraph(idChoice);
+                nextParagraph = book.getParagraphById(idChoice);
                 if(nextParagraph != null && choices.contains(nextParagraph)) {
                     return nextParagraph;
                 } else {

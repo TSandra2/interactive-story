@@ -1,0 +1,54 @@
+<project name="SoulThief" default="run-graphviewer" basedir=".">
+
+    <!-- Set global properties -->
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="resources.dir" value="src/resources"/>
+    <property name="main.class" value="app.MainSoulThief"/>
+
+    <!-- Clean the build directory -->
+    <target name="clean">
+        <delete dir="${build.dir}" />
+    </target>
+
+    <!-- Compile Java sources -->
+    <target name="compile">
+        <mkdir dir="${build.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.dir}" includeantruntime="false">
+            <include name="**/*.java"/>
+        </javac>
+    </target>
+
+    <!-- Copy resources (e.g., .txt files) -->
+    <target name="copy-resources">
+        <copy todir="${build.dir}/resources">
+            <fileset dir="${resources.dir}" includes="**/*.*"/>
+        </copy>
+    </target>
+
+    <!-- Run the GraphViewer application -->
+    <target name="run-graphviewer" depends="compile, copy-resources">
+        <java classname="app.GraphViewer" fork="true" dir="${build.dir}">
+            <classpath>
+                <pathelement path="${build.dir}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <target name="run-infobook" depends="compile, copy-resources">
+        <java classname="app.InfoBook" fork="true" dir="${build.dir}">
+            <classpath>
+                <pathelement path="${build.dir}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <target name="run-book" depends="compile, copy-resources">
+        <java classname="app.MainSoulThief" fork="true" dir="${build.dir}">
+            <classpath>
+                <pathelement path="${build.dir}"/>
+            </classpath>
+        </java>
+    </target>
+
+</project>
