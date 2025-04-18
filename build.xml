@@ -1,12 +1,10 @@
 <project name="Livre Dont Vous Etes Ee Hero" default="compile" basedir=".">
 
-    <!-- Set global properties -->
     <property name="src.dir" value="src"/>
     <property name="build.dir" value="build"/>
     <property name="resources.dir" value="src/resources"/>
     <property name="main.class" value="app.MainSoulThief"/>
 
-    <!-- Clean the build directory -->
     <target name="clean">
         <delete dir="${build.dir}" />
     </target>

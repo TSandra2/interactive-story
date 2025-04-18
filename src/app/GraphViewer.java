@@ -18,7 +18,7 @@ public class GraphViewer {
     public static final String BOOK_PATH = "resources/le_voleur_d_ames.txt";
     public static int width = 1700;
     public static int height = 1000;
-    public static int nodeSize = 60;
+    public static int nodeSize = 40;
 
 
     public static void main(String[] args) throws IOException {

@@ -8,19 +8,75 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
+/**
+ * Cette classe implémente l'algorithme de Fruchterman-Reingold pour la disposition des graphes.
+ * Il s'agit d'un algorithme de type force-directed (à forces répulsives et attractives) pour placer
+ * les nœuds d'un graphe dans un espace à deux dimensions.
+ *
+ * L'algorithme vise à minimiser les croisements d'arêtes et à répartir les nœuds de manière
+ * uniforme, tout en respectant les contraintes de la taille de l'espace de dessin.
+ * 
+ * @param <K> Le type des nœuds du graphe.
+ */
+
 public class FruchtermanReingold<K> implements GraphLayout<K> {
+    /**
+     * La tolérance minimale pour la distance.
+     */
     public final double EPSILON = 0.1;
 
+     /**
+     * La constante k utilisée pour calculer les forces de répulsion et d'attraction.
+     */
     private final double k;
 
+    /**
+     * Le nombre d'itérations de l'algorithme.
+     */
     private int iterations;
+    
+     /**
+     * La température initiale utilisée pour limiter les déplacements des nœuds.
+     */
     private double temperature;
+    
+     /**
+     * Le facteur de refroidissement qui diminue la température à chaque itération.
+     */
     private final double cooling;
+    
+    /**
+     * L'aire totale disponible pour la disposition (en nombre de pixels).
+     */
     private final int area;
+    
+    /**
+     * La largeur de l'espace de dessin.
+     */
     private final int width;
+    
+     /**
+     * La hauteur de l'espace de dessin.
+     */
     private final int height;
+    
+     /**
+     * La marge autour de l'espace de dessin.
+     */
     private int margin;
+    
+    /**
+     * La graine utilisée pour l'initialisation aléatoire.
+     */
     private int randomSeed = -1;
+    
+    /**
+     * Constructeur de la classe FruchtermanReingold.
+     * 
+     * @param graph Le graphe à disposer.
+     * @param width La largeur de l'espace de dessin.
+     * @param height La hauteur de l'espace de dessin.
+     */
     public FruchtermanReingold(Graph<K> graph, int width, int height) {
         this.area = width * height;
         this.width = width;
@@ -49,9 +105,10 @@ public class FruchtermanReingold<K> implements GraphLayout<K> {
             positions.put(key, position);
         }
 
+        // Boucle principale de l'algorithme
         for (int i = 0; i < iterations; i++) {
 
-            //Computing repulsive forces
+            // Calcul des forces de répulsion
             for (K v : graph.getAllNodes()) {
                 for (K u : graph.getAllNodes()) {
                     if (v.equals(u)) continue;
@@ -73,7 +130,7 @@ public class FruchtermanReingold<K> implements GraphLayout<K> {
                 }
             }
 
-            //Computing attractive fo rces
+            // Calcul des forces d'attraction
             for (K v : graph.getAllNodes()) {
                 Set<K> edges = graph.getChildren(v);
                 for (K u : edges) {
@@ -123,7 +180,8 @@ public class FruchtermanReingold<K> implements GraphLayout<K> {
 
                 positions.put(entry.getKey(), position);
             }
-            //Cleaning displacements
+            
+            // Nettoyage des déplacements
             displacements.clear();
             temperature *= cooling;
         }
@@ -131,32 +189,58 @@ public class FruchtermanReingold<K> implements GraphLayout<K> {
         return positions;
     }
 
+     /**
+     * Définit la marge autour de l'espace de dessin.
+     * 
+     * @param margin La marge en pixels.
+     */	
     public void setMargin(int margin){
         this.margin = margin;
     }
 
+    /**
+     * Définit le nombre d'itérations de l'algorithme.
+     * 
+     * @param iterations Le nombre d'itérations.
+     */
     public void setIterations(int iterations){
         this.iterations = iterations;
     }
 
+    /**
+     * Définit la graine pour l'initialisation aléatoire des positions.
+     * 
+     * @param seed La graine.
+     */
     public void setRandomSeed(int seed){
         randomSeed = seed;
     }
 
     /**
-     * Attraction force
+     * Force d'attraction entre deux nœuds.
+     * 
+     * @param x La distance entre les deux nœuds.
+     * @return La force d'attraction.
      */
     private double f_a(double x) {
         return (x * x) / k;
     }
 
     /**
-     * Repulsion force
+     * Force de répulsion entre deux nœuds.
+     * 
+     * @param x La distance entre les deux nœuds.
+     * @return La force de répulsion.
      */
     private double f_r(double x) {
         return (k * k) / x;
     }
 
+    /**
+     * Obtient l'aire totale disponible pour la disposition.
+     * 
+     * @return L'aire totale.
+     */
     public int getArea() {
         return this.area;
     }
