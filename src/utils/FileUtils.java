@@ -3,12 +3,9 @@ package utils;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.stream.Stream;
-import java.io.BufferedReader;
 import java.io.FileReader;
-import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.util.stream.Stream;
 
 /**
  * Classe utilitaire pour lire des fichiers texte.
